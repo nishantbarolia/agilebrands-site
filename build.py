@@ -2,8 +2,22 @@ import os
 SITE='https://agilebrands.in'
 YT='https://www.youtube.com/@Agile_Brands'
 IG='https://www.instagram.com/_agilebrands/'
+GA_ID='G-KLL2B5CVSX'          # GA4 measurement ID (G-XXXXXXX); tag is added only when set
+GSC_TOKEN=''      # Google Search Console HTML-tag verification token
+BING_TOKEN=''     # Bing Webmaster msvalidate.01 token
+UPDATED='2026-12-02'
+import json as _json
+def ld(obj): return '<script type="application/ld+json">'+_json.dumps(obj,ensure_ascii=False)+'</script>\n'
+def analytics():
+    if not GA_ID: return ''
+    return f'''<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
+try{{if(localStorage.getItem('ab_consent')==='granted')gtag('consent','update',{{analytics_storage:'granted'}});}}catch(e){{}}
+gtag('js',new Date());gtag('config','{GA_ID}');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+'''
 
-def head(title,desc,path):
+def head(title,desc,path,schema=''):
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -25,7 +39,8 @@ def head(title,desc,path):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
-</head>
+{('<meta name="google-site-verification" content="'+GSC_TOKEN+'">') if GSC_TOKEN else ''}{('<meta name="msvalidate.01" content="'+BING_TOKEN+'">') if BING_TOKEN else ''}
+{schema}{analytics()}</head>
 <body>
 '''
 
@@ -40,6 +55,8 @@ def header(cta=True,links=None):
 <main>
 '''
 
+CONSENT=('''<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden><p>We use Google Analytics cookies to see which pages and videos help people, only if you allow it. <a href="/privacy.html#cookies">Privacy policy</a></p><div class="row" style="gap:10px"><button class="btn btn-o" type="button" data-consent="denied">Decline</button><button class="btn btn-p" type="button" data-consent="granted">Allow analytics</button></div></div>
+''' if GA_ID else '')
 FOOT=f'''</main>
 <footer class="ftr"><div class="wrap">
 <div style="max-width:320px"><a class="brand" href="/"><img src="/img/mark.svg" alt="" width="58" height="34"><span><b>Agile Brands</b><small>A Brand &amp; Innovation Academy</small></span></a>
@@ -50,7 +67,7 @@ FOOT=f'''</main>
 <div><h4>Policies</h4><ul><li><a href="/terms.html">Terms of use</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/refunds.html">Refund &amp; cancellation</a></li><li><a href="/delivery.html">Delivery policy</a></li></ul></div>
 <div class="bottom">Agile Brands is a SimpleDesigns brand · © 2026 · All prices in Indian rupees</div>
 </div></footer>
-<div class="modal" id="waitlist" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+{CONSENT}<div class="modal" id="waitlist" role="dialog" aria-modal="true" aria-labelledby="wl-title">
 <div class="dlg card">
 <button class="x" type="button" data-close aria-label="Close">×</button>
 <div class="form stack">
@@ -86,7 +103,12 @@ def ic(k): return f'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" 
 EPS=[('Everyone is launching.','95% of new launches fail. So why is everyone launching?'),('Same wave, a thousand products.','India’s obsession with protein, and who actually wins it'),('The tweak economy.','Same biscuit, new story: how brands stand out on a crowded shelf'),('Expensive lessons.','Smart people, expensive flops, and the pattern behind them'),('What winners do differently.','Kodak had it first. Why the idea is rarely the edge')]
 eps=''.join(f'<a class="ep" href="{YT}" target="_blank" rel="noopener"><img src="/img/ie{i+1}.jpg" alt="Episode {i+1}: {t}" width="640" height="360" loading="lazy" style="aspect-ratio:16/9;width:100%;height:auto;object-fit:cover"><span class="meta"><b style="color:var(--ink);display:block;font-size:15px">Ep {i+1} · {t.rstrip(".")}</b>{s}</span></a>' for i,(t,s) in enumerate(EPS))
 
-INDEX=head('Agile Brands · A Brand & Innovation Academy','Advanced FMCG marketing lessons that aren’t taught in classrooms: real case studies, real insights and practical frameworks. Step up your marketing game and learn the language global brands speak.','/')+header()+f'''
+ORG={"@context":"https://schema.org","@type":"EducationalOrganization","name":"Agile Brands","alternateName":"Agile Brands · A Brand & Innovation Academy","url":SITE+"/","logo":SITE+"/img/favicon.png","email":"learning@agilebrands.in","parentOrganization":{"@type":"Organization","name":"SimpleDesigns"},"sameAs":[YT,IG]}
+WEBSITE={"@context":"https://schema.org","@type":"WebSite","name":"Agile Brands","url":SITE+"/","inLanguage":"en-IN"}
+COURSE={"@context":"https://schema.org","@type":"Course","name":"Phase-Gate Innovation: The FMCG Way","description":"A one-hour masterclass on taking product ideas through four gates, from catching a consumer voice to reaching the shelf, built from real FMCG launches.","url":SITE+"/phase-gate.html","inLanguage":"en","provider":{"@type":"EducationalOrganization","name":"Agile Brands","url":SITE+"/"},"offers":[{"@type":"Offer","category":"Paid","price":"799","priceCurrency":"INR","url":SITE+"/phase-gate.html","availability":"https://schema.org/PreOrder"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT1H"}}
+TRAILER={"@context":"https://schema.org","@type":"VideoObject","name":"Most new launches fail before they reach the shelf. Here's why. | Phase-Gate Masterclass Trailer","description":"Where launches go wrong, and how Phase-Gate stops the weak ideas early. Trailer for Phase-Gate Innovation: The FMCG Way.","thumbnailUrl":["https://i.ytimg.com/vi/uu8YcU4JQwI/maxresdefault.jpg"],"uploadDate":"2026-12-02T10:00:00+05:30","duration":"PT4M9S","contentUrl":"https://www.youtube.com/watch?v=uu8YcU4JQwI","embedUrl":"https://www.youtube.com/embed/uu8YcU4JQwI","publisher":{"@type":"Organization","name":"Agile Brands","logo":{"@type":"ImageObject","url":SITE+"/img/favicon.png"}}}
+
+INDEX=head('Agile Brands · A Brand & Innovation Academy','Advanced FMCG marketing lessons that aren’t taught in classrooms: real case studies, real insights and practical frameworks. Step up your marketing game and learn the language global brands speak.','/',schema=ld(ORG)+ld(WEBSITE))+header()+f'''
 <section class="hero"><div class="wrap">
 <div class="hero-l">
 <p class="kick">An FMCG marketing academy</p>
@@ -139,7 +161,7 @@ lessons=''.join(f'<li><span class="n">{n}</span><span class="t">{t}</span><span 
 DEEP=[('Gate 1 deep dive','Consumer'),('Gate 2 deep dive','Business'),('Gate 3 deep dive','Make'),('Gate 4 deep dive','Launch'),('The gating process','2-, 3- or 4-gate routing, and when to use which')]
 deep=''.join(f'<li class="dash"><span class="n">+</span><span class="t">{a}<span class="mut2" style="font-weight:500"> · {b}</span></span></li>' for a,b in DEEP)
 
-PG=head('Phase-Gate Innovation · Agile Brands','From catching a voice to reaching the shelf: what it takes to launch successful products. A one-hour Phase-Gate masterclass, plus a deep dive on every gate. Launching December 2026.','/phase-gate.html')+header(links=[('/','← All courses'),('#curriculum','Curriculum'),('#pricing','Pricing'),('#faq','FAQ')])+f'''
+PG=head('Phase-Gate Innovation · Agile Brands','From catching a voice to reaching the shelf: what it takes to launch successful products. A one-hour Phase-Gate masterclass, plus a deep dive on every gate. Launching December 2026.','/phase-gate.html',schema=ld(COURSE)+ld(TRAILER))+header(links=[('/','← All courses'),('#curriculum','Curriculum'),('#pricing','Pricing'),('#faq','FAQ')])+f'''
 <section class="hero"><div class="wrap">
 <div class="hero-l">
 <span class="pill-l">LAUNCHING DECEMBER 2026</span>
@@ -193,8 +215,9 @@ PG=head('Phase-Gate Innovation · Agile Brands','From catching a voice to reachi
 </div></section>
 '''+FOOT
 
+LEGAL_DATE={'privacy.html':'2 December 2026'}
 def legal(fn,title,desc,body):
-    open(fn,'w').write(head(f'{title} · Agile Brands',desc,'/'+fn)+header(cta=False,links=[('/','Home'),('/phase-gate.html','Phase-Gate course')])+f'<div class="legal"><h1>{title}</h1><p class="mut2">Last updated 18 November 2026</p>{body}</div>'+FOOT)
+    open(fn,'w').write(head(f'{title} · Agile Brands',desc,'/'+fn)+header(cta=False,links=[('/','Home'),('/phase-gate.html','Phase-Gate course')])+f'<div class="legal"><h1>{title}</h1><p class="mut2">Last updated {LEGAL_DATE.get(fn,"18 November 2026")}</p>{body}</div>'+FOOT)
 
 legal('terms.html','Terms of use','Terms of use for agilebrands.in and Agile Brands courses.','''
 <p>These terms apply to agilebrands.in and to every course, lesson and download sold on it by Agile Brands, a SimpleDesigns brand (“we”, “us”). By using the site or buying a course you agree to them.</p>
@@ -210,9 +233,9 @@ legal('privacy.html','Privacy policy','How Agile Brands collects and uses your i
 <p>This policy explains what we collect on agilebrands.in, why, and what you can ask us to do with it.</p>
 <h2>What we collect</h2><ul><li><b>Waitlist:</b> your name, email and the course you’re interested in, when you join a waitlist.</li><li><b>Purchases (once enrolment opens):</b> your name, email and phone number, and the order details. Payments are handled by our payment partner; we never receive your full card or bank details.</li><li><b>Course use:</b> lesson progress and quiz answers, so the course remembers where you are.</li><li><b>Messages:</b> anything you send us by email.</li></ul>
 <h2>How we use it</h2><ul><li>To tell you when a course you asked about opens, and to send course updates.</li><li>To give you access to what you bought and to support you.</li><li>To protect courses from shared or misused logins.</li></ul><p>We don’t sell your information. You can unsubscribe from our emails at any time.</p>
-<h2>Who processes it</h2><ul><li>Waitlist forms are delivered to our inbox by FormSubmit (formsubmit.co).</li><li>Fonts are served by Google Fonts. The site is hosted on GitHub Pages.</li><li>Payments, once live, are processed by our payment gateway partner.</li></ul>
+<h2>Who processes it</h2><ul><li>Waitlist forms are delivered to our inbox by FormSubmit (formsubmit.co).</li><li>Fonts are served by Google Fonts. The site is hosted on GitHub Pages.</li><li>Site analytics, only with your consent, by Google Analytics 4 (Google LLC).</li><li>Payments, once live, are processed by our payment gateway partner.</li></ul>
 <h2>Your choices</h2><p>Write to <a href="mailto:learning@agilebrands.in">learning@agilebrands.in</a> to see, correct or delete your information, or to raise a concern. We reply within 7 working days.</p>
-<h2>Cookies</h2><p>This site doesn’t set advertising or tracking cookies. If we add analytics or advertising tools later, we’ll update this policy first.</p>''')
+<h2 id="cookies">Cookies and analytics</h2><p>We use <b>Google Analytics 4</b> to understand how people find and use this site: which pages they visit, where they came from (for example a YouTube video or an Instagram post), roughly which country and device they use, and whether they open or join a waitlist. It sets cookies only <b>after you choose “Allow analytics”</b> on the banner. If you decline, or make no choice, no analytics cookies are set. Google Analytics data is processed by Google LLC on our behalf and kept for 14 months. We don’t use advertising cookies and we don’t share analytics data for advertising.</p><p>To change your choice, clear this site’s data in your browser and choose again on the banner, or write to us.</p>''')
 
 legal('refunds.html','Refund & cancellation policy','Refund and cancellation policy for Agile Brands courses.','''
 <p>Our courses are digital and you get access straight after payment, so <b>we don’t offer refunds or cancellations once a purchase is complete</b>. Please watch the free trailer and our YouTube episodes before you buy.</p>
@@ -235,5 +258,5 @@ open('404.html','w').write(head('Page not found · Agile Brands','Page not found
 open('CNAME','w').write('agilebrands.in\n')
 open('robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://agilebrands.in/sitemap.xml\n')
 urls=['/','/phase-gate.html','/contact.html','/terms.html','/privacy.html','/refunds.html','/delivery.html']
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls)+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>' for u in urls)+'</urlset>\n')
 print('built')
