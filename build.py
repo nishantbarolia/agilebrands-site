@@ -122,7 +122,7 @@ INDEX=head('Agile Brands · A Brand & Innovation Academy','Advanced FMCG marketi
 <div class="stack" style="gap:10px"><p class="kick">Pricing</p><h2>Start with the masterclass or take the whole course</h2></div>
 <p class="note">Enrolment opens in December 2026. Join the waitlist and be the first in.</p>
 <div class="grid3">
-<div class="card price"><span style="font-weight:700;font-size:18px">Masterclass</span><span class="amt">₹449</span><span class="mut2" style="font-size:14px">per class · one-time</span><ul><li>1 hour per masterclass</li><li>Built-in quizzes and downloadable material</li><li>Watch at your own pace</li></ul><a class="btn btn-o" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a></div>
+<div class="card price"><span style="font-weight:700;font-size:18px">Masterclass</span><span class="amt">₹799</span><span class="pill-l" style="letter-spacing:.02em;font-weight:600">Early bird · ₹449 at launch</span><span class="mut2" style="font-size:14px">per class · one-time</span><ul><li>1 hour per masterclass</li><li>Built-in quizzes and downloadable material</li><li>Watch at your own pace</li></ul><a class="btn btn-o" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a></div>
 <div class="card price"><span style="font-weight:700;font-size:18px">Full course</span><span class="amt">₹1,550</span><span class="mut2" style="font-size:14px">per course · one-time</span><ul><li>Full masterclass</li><li>Deep-dive sessions on every topic covered in masterclass</li><li>Work-ready templates and toolkits</li></ul><a class="btn btn-p" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a></div>
 </div>
 <p class="mut" style="font-size:15px">Started with the masterclass? Upgrade to the full course any time and pay only the difference.</p>
@@ -147,7 +147,7 @@ PG=head('Phase-Gate Innovation · Agile Brands','From catching a voice to reachi
 <h1>Every company is launching new products. Few decide well which ones deserve to.</h1>
 <p class="lead">From catching a voice to reaching the shelf: what it takes to launch successful products.</p>
 <div class="row"><span class="chip">Gates 1–4</span><span class="chip">Quiz after every gate</span><span class="chip">Real FMCG cases</span></div>
-<div class="row" style="gap:14px;margin-top:4px"><a class="btn btn-p" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a><span class="mut2" style="font-size:14px">From ₹449</span></div>
+<div class="row" style="gap:14px;margin-top:4px"><a class="btn btn-p" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a><span class="mut2" style="font-size:14px">Early bird from ₹449</span></div>
 </div>
 <div class="hero-r"><a class="trailer" href="{YT}" target="_blank" rel="noopener" aria-label="Phase-Gate trailer, coming soon on YouTube"><img src="/img/trailer_thumb.jpg" alt="Phase-Gate trailer: an idea passing through four gates, with Go, Redo, Hold and Kill decisions" width="1280" height="720"><span class="shade"></span><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17110A"/></svg></span><span class="cap"><span>Watch the trailer</span><small>SOON ON YOUTUBE</small></span></a></div>
 </div></section>
@@ -176,10 +176,10 @@ PG=head('Phase-Gate Innovation · Agile Brands','From catching a voice to reachi
 <h2>Choose how you learn Phase-Gate</h2>
 <p class="note">Enrolment opens in December 2026. Join the waitlist and we'll email you the day it does.</p>
 <div class="grid3">
-<div class="card price"><span style="font-weight:700;font-size:18px">Masterclass</span><span class="amt">₹449</span><span class="mut2" style="font-size:14px">one-time</span><ul><li>6 lessons, about an hour</li><li>A quiz after every gate</li><li>Watch at your own pace</li></ul><a class="btn btn-o" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a></div>
+<div class="card price"><span style="font-weight:700;font-size:18px">Masterclass</span><span class="amt">₹799</span><span class="pill-l" style="letter-spacing:.02em;font-weight:600">Early bird · ₹449 at launch</span><span class="mut2" style="font-size:14px">one-time</span><ul><li>6 lessons, about an hour</li><li>A quiz after every gate</li><li>Watch at your own pace</li></ul><a class="btn btn-o" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a></div>
 <div class="card price"><span style="font-weight:700;font-size:18px">Full course</span><span class="amt">₹1,550</span><span class="mut2" style="font-size:14px">one-time</span><ul><li>The masterclass</li><li>5 deep-dive episodes</li><li>Checklists, templates and the Excel Gantt</li></ul><a class="btn btn-p" href="#" data-waitlist="Phase-Gate Innovation" data-label="Join the Phase-Gate waitlist">Join the waitlist</a></div>
 </div>
-<p class="mut" style="font-size:15px">Started with the masterclass? Upgrade to the full course any time and pay only the difference: ₹1,101.</p>
+<p class="mut" style="font-size:15px">Started with the masterclass? Upgrade to the full course any time and pay only the difference.</p>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
